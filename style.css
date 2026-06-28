@@ -1,0 +1,232 @@
+/* =========================
+   RESET
+========================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================
+   BODY (CENTER APP)
+========================= */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #0b141a;
+  color: #e9edef;
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================
+   APP BOX
+========================= */
+.app-box {
+  width: 100%;
+  max-width: 900px;
+  background: #0f1c24;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,.6);
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================
+   HEADER / UPLOAD
+========================= */
+.upload-box {
+  padding: 10px 14px;
+  background: #111b21;
+  border-bottom: 1px solid #222;
+}
+
+.upload-box h2 {
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.upload-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.upload-row input[type="file"] {
+  display: none;
+}
+
+.file-btn {
+  background: #005c4b;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.file-btn:hover {
+  background: #007a63;
+}
+
+.file-info {
+  font-size: 12px;
+  color: #aebac1;
+  white-space: nowrap;
+}
+
+/* =========================
+   CHAT AREA (FIXED OVERLAY)
+========================= */
+.chat-container {
+  height: 65vh;
+  max-height: 600px;
+  padding: 16px;
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+
+  /* INI KUNCI FIX-NYA */
+  background:
+    linear-gradient(
+      rgba(11,20,26,0.75),
+      rgba(11,20,26,0.75)
+    ),
+    url("bg-chat.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: repeat;
+}
+
+/* =========================
+   DATE SEPARATOR
+========================= */
+.date {
+  align-self: center;
+  background: rgba(255,255,255,.15);
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  margin: 14px 0;
+  animation: fadeIn .35s ease;
+}
+
+/* =========================
+   MESSAGE BUBBLE
+========================= */
+.message {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+
+  animation: bubbleIn .25s ease-out;
+}
+
+.message.left {
+  background: #202c33;
+  align-self: flex-start;
+  border-top-left-radius: 0;
+}
+
+.message.right {
+  background: #005c4b;
+  align-self: flex-end;
+  border-top-right-radius: 0;
+}
+
+/* =========================
+   MESSAGE CONTENT
+========================= */
+.sender {
+  font-size: 12px;
+  font-weight: 600;
+  color: #aebac1;
+  margin-bottom: 4px;
+}
+
+.time {
+  font-size: 11px;
+  text-align: right;
+  color: #cfd8dc;
+  margin-top: 4px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes bubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* =========================
+   HOVER (DESKTOP)
+========================= */
+@media (hover: hover) {
+  .message:hover {
+    filter: brightness(1.05);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  body {
+    align-items: stretch;
+  }
+
+  .app-box {
+    margin: 12px;
+  }
+
+  .chat-container {
+    height: 70vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-container {
+    height: 72vh;
+    padding: 12px;
+  }
+
+  .message {
+    max-width: 85%;
+    font-size: 14px;
+  }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
